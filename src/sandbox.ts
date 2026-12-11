@@ -85,6 +85,12 @@ export interface WBXSandboxOptions extends Omit<MastraSandboxOptions, "processes
   metadata?: Record<string, string>;
   /** Environment variables set when the sandbox is created (in addition to the runtime overlay `env`). */
   createEnv?: Record<string, string>;
+  /**
+   * Names of secrets saved in the WBX Sandbox portal, e.g. `["GITHUB_TOKEN"]`. Each becomes the
+   * environment variable `$NAME` when the sandbox is created; its value is never passed through the
+   * agent and is shown as `[secret NAME]` in command output and files. Needs the `secrets` feature.
+   */
+  secrets?: string[];
   /** Default timeout of foreground commands in milliseconds (default 300 000). */
   timeout?: number;
   /** What `stop()` does with the WBX sandbox: `sleep` (default – files kept, no running cost) or `keep` it running. */
@@ -237,6 +243,7 @@ export class WBXSandbox extends MastraSandbox {
       computeClass: o.computeClass,
       metadata: { ...o.metadata, mastra_id: this.id },
       env: o.createEnv,
+      secrets: o.secrets?.length ? o.secrets : undefined,
       network: net ? { mode: net.mode, allow: net.allow, block: net.block, ip: net.ip } : undefined,
     };
   }

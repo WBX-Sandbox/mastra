@@ -1,6 +1,6 @@
 {
   "name": "@wbx-sandbox/mastra",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "WBX Sandbox provider for Mastra workspaces – isolated Firecracker microVMs in Europe for your agents",
   "license": "MIT",
   "author": "WBX Sandbox",
@@ -47,7 +47,7 @@
     "test:live": "npm run build && node --test --test-concurrency=1 test/live.test.mjs test/agent.live.test.mjs test/examples.live.test.mjs"
   },
   "dependencies": {
-    "wbxsandbox": "^0.2.2"
+    "wbxsandbox": "^0.5.0"
   },
   "peerDependencies": {
     "@mastra/core": ">=1.80.0-0 <2.0.0-0"

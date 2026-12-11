@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.0] – 2026-12-11
+
+- New option `secrets`: names of secrets saved in the WBX Sandbox portal (e.g. `['GITHUB_TOKEN']`),
+  set as environment variables when the sandbox is created. The value never passes through the agent
+  and is shown as `[secret NAME]` in command output and files.
+- Uses `wbxsandbox` ^0.5.0 (was ^0.2.2).
+
 ## [0.1.1] – 2026-11-25
 
 - Releases are published only through npm trusted publishing (OIDC, staged); the temporary

@@ -173,6 +173,7 @@ test("start creates the named sandbox, then reconnects; commands, env, cwd, args
   assert.equal(create.compute_class, "economy");
   assert.deepEqual(create.network, { mode: "allowlist", allow: ["registry.npmjs.org"] });
   assert.equal(create.metadata.mastra_id, "proj");
+  assert.equal("secrets" in create, false);
   assert.equal(sb.sandboxId, SB);
   assert.equal(sb.workingDirectory, "/home/user");
 
@@ -342,4 +343,13 @@ test("works as a Mastra Workspace sandbox", async (t) => {
 
 test("VERSION matches package.json", () => {
   assert.equal(VERSION, JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8")).version);
+});
+
+test("secrets are passed by name when the sandbox is created", async (t) => {
+  const api = await mockApi();
+  t.after(api.close);
+  const sb = new WBXSandbox(opts(api, { id: "sec", secrets: ["GITHUB_TOKEN"] }));
+  await sb.start();
+  const create = api.calls.find((c) => c.method === "POST" && c.path === "/v1/sandboxes").json;
+  assert.deepEqual(create.secrets, ["GITHUB_TOKEN"]);
 });

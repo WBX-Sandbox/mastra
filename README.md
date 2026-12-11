@@ -70,6 +70,7 @@ console.log(await sandbox.networking.getPortUrl(8000)) // https://8000-….box.w
 | `keepDays` | plan default | How long a sleeping sandbox keeps its files. |
 | `timeout` | `300000` | Default command timeout in ms. |
 | `env` | – | Runtime environment for every command (`setEnv()` changes it). |
+| `secrets` | – | Names of secrets saved in the WBX Sandbox portal, e.g. `['GITHUB_TOKEN']` – set as `$NAME` when the sandbox is created; the agent never sees the value and it is shown as `[secret NAME]` in output. |
 | `workingDirectory` | `/home/user` | Default directory of commands. |
 | `onStopBehavior` | `sleep` | `stop()` puts the sandbox to sleep; `keep` leaves it running. |
 | `checkpointName` | – | `snapshot()` saves a snapshot with this name; a new sandbox starts from the newest one. |
